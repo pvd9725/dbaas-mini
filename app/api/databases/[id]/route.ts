@@ -16,7 +16,7 @@ export async function DELETE(
 
     const container = docker.getContainer(instance.containerId);
     await container.stop().catch(() => {});
-    await container.remove();
+    await container.remove().catch(() => {});
 
     await prisma.databaseInstance.delete({ where: { id } });
     return NextResponse.json({ message: "Đã xóa thành công" });
