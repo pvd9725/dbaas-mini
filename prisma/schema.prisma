@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model DatabaseInstance {
+  id          String   @id @default(cuid())
+  name        String   
+  engine      String   
+  containerId String   
+  port        Int      
+  username    String
+  password    String
+  status      String   @default("RUNNING")
+  createdAt   DateTime @default(now())
+}
